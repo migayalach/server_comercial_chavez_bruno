@@ -1,0 +1,30 @@
+info:
+  name: Update product
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{URL}}/product/1"
+  body:
+    type: json
+    data: |-
+      {
+        "id": 2,
+        "name": "Test XD",
+        "description": "RTest de 1 kilo",
+        "price": 40.12,
+        "image": null,
+        "status": false,
+        "category_id": 1
+      }
+  auth:
+    type: bearer
+    token: "{{TOKEN}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

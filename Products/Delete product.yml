@@ -1,0 +1,18 @@
+info:
+  name: Delete product
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{URL}}/product/1"
+  auth:
+    type: bearer
+    token: "{{TOKEN}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

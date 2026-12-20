@@ -1,0 +1,28 @@
+info:
+  name: Create new product
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{URL}}/product"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test",
+        "description": "RTest de 1 kilo",
+        "price": 40.12,
+        "image": null,
+        "category_id": 1
+      }
+  auth:
+    type: bearer
+    token: "{{TOKEN}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
