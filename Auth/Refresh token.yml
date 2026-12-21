@@ -10,6 +10,16 @@ http:
     type: bearer
     token: "{{TOKEN}}"
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const response = res.getBody();
+
+        if (res.getStatus() === 200 && response.success) {
+            bru.setEnvVar("TOKEN", response.info.accessToken);
+        }
+
 settings:
   encodeUrl: true
   timeout: 0

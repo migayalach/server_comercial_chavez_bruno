@@ -10,6 +10,15 @@ http:
     type: bearer
     token: "{{TOKEN}}"
 
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) {
+            bru.deleteEnvVar("TOKEN");
+            console.log("Access token deleted successfully");
+        }
+
 settings:
   encodeUrl: true
   timeout: 0
