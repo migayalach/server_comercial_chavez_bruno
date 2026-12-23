@@ -6,9 +6,6 @@ info:
 http:
   method: POST
   url: "{{URL}}/auth/refresh"
-  auth:
-    type: bearer
-    token: "{{TOKEN}}"
 
 runtime:
   scripts:
